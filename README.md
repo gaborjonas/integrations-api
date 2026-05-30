@@ -124,8 +124,8 @@ Both inbound adapters produce a `CanonicalClient` (defined and validated as a Zo
 
 1. Create `src/providers/<slug>/schema.ts` — Zod schema for the raw payload.
 2. Create `src/providers/<slug>/adapter.ts` — implement `normalise(raw)` and/or `buildRequest(canonical)`.
-3. Create `src/providers/<slug>/index.ts` — call `registerProvider(...)`.
-4. Add one import line to `src/providers/index.ts`.
+3. Create `src/providers/<slug>/app.ts` — call `registerProvider(...)`.
+4. Add one import line to `src/providers/app.ts`.
 
 No existing files change. Routes derive capabilities from the registry at runtime.
 

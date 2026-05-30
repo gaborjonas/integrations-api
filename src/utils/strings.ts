@@ -6,11 +6,11 @@ export function toNullableString(value: string | null | undefined): string | nul
 }
 
 export function normaliseNiNumber(value: string | null | undefined): string | null {
-  const s = toNullableString(value);
-  if (!s) {
+  const string = toNullableString(value);
+  if (string === null) {
     return null;
   }
-  return s.replace(/\s/g, "").toUpperCase();
+  return string.replace(/\s/g, "").toUpperCase();
 }
 
 export function composeFullName(
