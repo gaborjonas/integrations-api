@@ -1,86 +1,123 @@
-import { Hono } from "hono";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { ZodError } from "zod";
 import { getProvider } from "../providers/registry.js";
 import { CanonicalClientSchema } from "../canonical/schema.js";
 
-const app = new Hono();
+const app = new OpenAPIHono();
 
-function notFound(message: string) {
-  return { error: "not_found", message };
-}
+const ProviderParam = z.object({ provider: z.string().openapi({ example: "cosper" }) });
 
-function validationError(issues: ZodError["issues"]) {
-  return { error: "validation_error", issues };
-}
+const ErrorSchema = z
+  .object({ error: z.string(), message: z.string().optional(), issues: z.array(z.any()).optional() })
+  .openapi("ErrorResponse");
 
-function internalError() {
-  return { error: "internal_error", message: "An unexpected error occurred" };
-}
+const BuildRequestResponseSchema = z
+  .object({
+    request: z.record(z.string(), z.unknown()).openapi({ description: "Provider-specific request payload" }),
+    response: z.object({
+      id: z.string(),
+      status: z.literal("created"),
+      created_at: z.string().openapi({ description: "ISO 8601 timestamp" }),
+    }),
+  })
+  .openapi("BuildRequestResponse");
 
-app.post("/:provider/clients/normalise", async (c) => {
-  const slug = c.req.param("provider");
+const normaliseRoute = createRoute({
+  method: "post",
+  path: "/{provider}/clients/normalise",
+  tags: ["Clients"],
+  summary: "Normalise a provider-specific client record into canonical form",
+  request: {
+    params: ProviderParam,
+    body: {
+      required: true,
+      description: "Raw provider-specific client payload (schema varies by provider)",
+      content: { "application/json": { schema: z.record(z.string(), z.unknown()) } },
+    },
+  },
+  responses: {
+    200: {
+      description: "Normalised canonical client",
+      content: { "application/json": { schema: CanonicalClientSchema } },
+    },
+    400: { description: "Validation error", content: { "application/json": { schema: ErrorSchema } } },
+    404: { description: "Unknown provider or capability", content: { "application/json": { schema: ErrorSchema } } },
+    500: { description: "Internal error", content: { "application/json": { schema: ErrorSchema } } },
+  },
+});
+
+const buildRequestRoute = createRoute({
+  method: "post",
+  path: "/{provider}/clients/build-request",
+  tags: ["Clients"],
+  summary: "Build a provider-specific API request from a canonical client",
+  request: {
+    params: ProviderParam,
+    body: {
+      required: true,
+      content: { "application/json": { schema: CanonicalClientSchema } },
+    },
+  },
+  responses: {
+    201: {
+      description: "Provider request payload and creation metadata",
+      content: { "application/json": { schema: BuildRequestResponseSchema } },
+    },
+    400: { description: "Validation error", content: { "application/json": { schema: ErrorSchema } } },
+    404: { description: "Unknown provider or capability", content: { "application/json": { schema: ErrorSchema } } },
+    500: { description: "Internal error", content: { "application/json": { schema: ErrorSchema } } },
+  },
+});
+
+app.openapi(normaliseRoute, async (c) => {
+  const { provider: slug } = c.req.valid("param");
   const provider = getProvider(slug);
 
   if (!provider) {
-    return c.json(notFound(`Unknown provider: ${slug}`), 404);
+    return c.json({ error: "not_found", message: `Unknown provider: ${slug}` }, 404);
   }
   if (!provider.adapter.normalise) {
-    return c.json(notFound(`Provider '${slug}' does not support normalise`), 404);
+    return c.json({ error: "not_found", message: `Provider '${slug}' does not support normalise` }, 404);
   }
 
-  let body: unknown;
-  try {
-    body = await c.req.json();
-  } catch {
-    return c.json({ error: "bad_request", message: "Request body must be valid JSON" }, 400);
-  }
+  const body = c.req.valid("json");
 
   try {
     const canonical = provider.adapter.normalise(body);
-    return c.json(canonical);
+    return c.json(canonical, 200);
   } catch (err) {
     if (err instanceof ZodError) {
-      return c.json(validationError(err.issues), 400);
+      return c.json({ error: "validation_error", issues: err.issues }, 400);
     }
     console.error(`[normalise] ${slug}:`, err);
-    return c.json(internalError(), 500);
+    return c.json({ error: "internal_error", message: "An unexpected error occurred" }, 500);
   }
 });
 
-app.post("/:provider/clients/build-request", async (c) => {
-  const slug = c.req.param("provider");
+app.openapi(buildRequestRoute, async (c) => {
+  const { provider: slug } = c.req.valid("param");
   const provider = getProvider(slug);
 
   if (!provider) {
-    return c.json(notFound(`Unknown provider: ${slug}`), 404);
+    return c.json({ error: "not_found", message: `Unknown provider: ${slug}` }, 404);
   }
   if (!provider.adapter.buildRequest) {
-    return c.json(notFound(`Provider '${slug}' does not support build-request`), 404);
+    return c.json({ error: "not_found", message: `Provider '${slug}' does not support build-request` }, 404);
   }
 
-  let body: unknown;
-  try {
-    body = await c.req.json();
-  } catch {
-    return c.json({ error: "bad_request", message: "Request body must be valid JSON" }, 400);
-  }
-
-  const parsed = CanonicalClientSchema.safeParse(body);
-  if (!parsed.success) {
-    return c.json(validationError(parsed.error.issues), 400);
-  }
+  const canonical = c.req.valid("json");
 
   try {
-    const request = provider.adapter.buildRequest(parsed.data);
+    const request = provider.adapter.buildRequest(canonical);
     const response = {
-      id: parsed.data.id,
+      id: canonical.id,
       status: "created" as const,
       created_at: new Date().toISOString(),
     };
-    return c.json({ request, response }, 201);
+    return c.json({ request: request as Record<string, unknown>, response }, 201);
   } catch (err) {
     console.error(`[build-request] ${slug}:`, err);
-    return c.json(internalError(), 500);
+    return c.json({ error: "internal_error", message: "An unexpected error occurred" }, 500);
   }
 });
 
