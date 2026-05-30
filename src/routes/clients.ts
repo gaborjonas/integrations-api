@@ -2,6 +2,7 @@ import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { ZodError } from "zod";
 
 import { CanonicalClientSchema } from "../canonical/schema.js";
+import logger from "../logger.js";
 import { getProvider } from "../providers/registry.js";
 
 const app = new OpenAPIHono();
@@ -117,7 +118,7 @@ app.openapi(normaliseRoute, async (c) => {
     if (err instanceof ZodError) {
       return c.json({ error: "validation_error", issues: err.issues }, 400);
     }
-    console.error(`[normalise] ${slug}:`, err);
+    logger.error({ err, provider: slug }, "normalise failed");
     return c.json({ error: "internal_error", message: "An unexpected error occurred" }, 500);
   }
 });
@@ -147,7 +148,7 @@ app.openapi(buildRequestRoute, async (c) => {
     };
     return c.json({ request: request as Record<string, unknown>, response }, 201);
   } catch (err) {
-    console.error(`[build-request] ${slug}:`, err);
+    logger.error({ err, provider: slug }, "build-request failed");
     return c.json({ error: "internal_error", message: "An unexpected error occurred" }, 500);
   }
 });
