@@ -37,7 +37,7 @@ const ACORN_PAYLOAD = {
 };
 
 const BEACON_PAYLOAD = {
-  recordId: "c0ffee7a-1e4b-2c9d-3e00-000000000001",
+  recordId: "c0ffee7a-1e4b-4c9d-8e00-000000000001",
   attributes: [
     { key: "firstname", value: "Priya" },
     { key: "middlename", value: "" },
@@ -106,7 +106,7 @@ describe("Round-trip consistency", () => {
 
     // IDs differ — each provider uses its own identifier
     expect(acorn.id).toBe("90210");
-    expect(beacon.id).toBe("c0ffee7a-1e4b-2c9d-3e00-000000000001");
+    expect(beacon.id).toBe("c0ffee7a-1e4b-4c9d-8e00-000000000001");
 
     // Nationality representation differs — Acorn supplies an ISO code, Beacon free text
     expect(acorn.nationality).toBe("GB");

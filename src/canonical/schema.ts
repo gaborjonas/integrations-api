@@ -46,7 +46,10 @@ export const CanonicalClientSchema = z
     first_name: z.string().nullable(),
     middle_names: z.string().nullable(),
     last_name: z.string().nullable(),
-    full_name: z.string().nullable().openapi({ description: "Composed from name parts; missing parts collapsed" }),
+    full_name: z
+      .string()
+      .nullable()
+      .openapi({ description: "Composed from name parts; missing parts collapsed" }),
     date_of_birth: z.string().nullable().openapi({ description: "ISO 8601 YYYY-MM-DD" }),
     ni_number: z.string().nullable().openapi({ description: "Upper-case, no spaces" }),
     legal_sex: LegalSexSchema.nullable(),

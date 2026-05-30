@@ -8,12 +8,18 @@ const app = new OpenAPIHono();
 const ProviderParam = z.object({ provider: z.string().openapi({ example: "cosper" }) });
 
 const ErrorSchema = z
-  .object({ error: z.string(), message: z.string().optional(), issues: z.array(z.any()).optional() })
+  .object({
+    error: z.string(),
+    message: z.string().optional(),
+    issues: z.array(z.any()).optional(),
+  })
   .openapi("ErrorResponse");
 
 const BuildRequestResponseSchema = z
   .object({
-    request: z.record(z.string(), z.unknown()).openapi({ description: "Provider-specific request payload" }),
+    request: z
+      .record(z.string(), z.unknown())
+      .openapi({ description: "Provider-specific request payload" }),
     response: z.object({
       id: z.string(),
       status: z.literal("created"),
@@ -40,9 +46,18 @@ const normaliseRoute = createRoute({
       description: "Normalised canonical client",
       content: { "application/json": { schema: CanonicalClientSchema } },
     },
-    400: { description: "Validation error", content: { "application/json": { schema: ErrorSchema } } },
-    404: { description: "Unknown provider or capability", content: { "application/json": { schema: ErrorSchema } } },
-    500: { description: "Internal error", content: { "application/json": { schema: ErrorSchema } } },
+    400: {
+      description: "Validation error",
+      content: { "application/json": { schema: ErrorSchema } },
+    },
+    404: {
+      description: "Unknown provider or capability",
+      content: { "application/json": { schema: ErrorSchema } },
+    },
+    500: {
+      description: "Internal error",
+      content: { "application/json": { schema: ErrorSchema } },
+    },
   },
 });
 
@@ -63,9 +78,18 @@ const buildRequestRoute = createRoute({
       description: "Provider request payload and creation metadata",
       content: { "application/json": { schema: BuildRequestResponseSchema } },
     },
-    400: { description: "Validation error", content: { "application/json": { schema: ErrorSchema } } },
-    404: { description: "Unknown provider or capability", content: { "application/json": { schema: ErrorSchema } } },
-    500: { description: "Internal error", content: { "application/json": { schema: ErrorSchema } } },
+    400: {
+      description: "Validation error",
+      content: { "application/json": { schema: ErrorSchema } },
+    },
+    404: {
+      description: "Unknown provider or capability",
+      content: { "application/json": { schema: ErrorSchema } },
+    },
+    500: {
+      description: "Internal error",
+      content: { "application/json": { schema: ErrorSchema } },
+    },
   },
 });
 
@@ -77,7 +101,10 @@ app.openapi(normaliseRoute, async (c) => {
     return c.json({ error: "not_found", message: `Unknown provider: ${slug}` }, 404);
   }
   if (!provider.adapter.normalise) {
-    return c.json({ error: "not_found", message: `Provider '${slug}' does not support normalise` }, 404);
+    return c.json(
+      { error: "not_found", message: `Provider '${slug}' does not support normalise` },
+      404,
+    );
   }
 
   const body = c.req.valid("json");
@@ -102,7 +129,10 @@ app.openapi(buildRequestRoute, async (c) => {
     return c.json({ error: "not_found", message: `Unknown provider: ${slug}` }, 404);
   }
   if (!provider.adapter.buildRequest) {
-    return c.json({ error: "not_found", message: `Provider '${slug}' does not support build-request` }, 404);
+    return c.json(
+      { error: "not_found", message: `Provider '${slug}' does not support build-request` },
+      404,
+    );
   }
 
   const canonical = c.req.valid("json");

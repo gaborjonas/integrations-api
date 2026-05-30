@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { normalise } from "../src/providers/beacon/adapter.js";
 
 const SAMPLE = {
-  recordId: "c0ffee7a-1e4b-2c9d-3e00-000000000001",
+  recordId: "c0ffee7a-1e4b-4c9d-8e00-000000000001",
   attributes: [
     { key: "firstname", value: "Priya" },
     { key: "middlename", value: "" },
@@ -37,7 +37,7 @@ describe("Beacon adapter — normalise", () => {
   it("maps sample payload to canonical client", () => {
     const result = normalise(SAMPLE);
 
-    expect(result.id).toBe("c0ffee7a-1e4b-2c9d-3e00-000000000001");
+    expect(result.id).toBe("c0ffee7a-1e4b-4c9d-8e00-000000000001");
     expect(result.title).toBe("Mrs");
     expect(result.first_name).toBe("Priya");
     expect(result.middle_names).toBeNull(); // empty string normalised to null
@@ -177,5 +177,9 @@ describe("Beacon adapter — normalise", () => {
 
   it("rejects malformed payload with a ZodError", () => {
     expect(() => normalise({ notValid: true })).toThrow();
+  });
+
+  it("rejects a non-UUID recordId with a ZodError", () => {
+    expect(() => normalise({ ...SAMPLE, recordId: "not-a-uuid" })).toThrow();
   });
 });
