@@ -4,10 +4,11 @@ import type {
   CanonicalContactDetail,
   LegalSex,
   MaritalStatus,
-} from "../../canonical/schema.js";
-import { alpha3ToAlpha2 } from "../../utils/countries.js";
-import { ddmmyyyyToISO } from "../../utils/dates.js";
-import { toNullableString, normaliseNiNumber, composeFullName } from "../../utils/strings.js";
+} from "@/canonical/schema.js";
+import { alpha3ToAlpha2 } from "@/utils/countries.js";
+import { ddmmyyyyToISO } from "@/utils/dates.js";
+import { toNullableString, normaliseNiNumber, composeFullName } from "@/utils/strings.js";
+
 import { BeaconRawSchema } from "./schema.js";
 
 const GENDER_MAP: Record<string, LegalSex | null> = {

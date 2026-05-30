@@ -1,4 +1,4 @@
-import type { CanonicalClient } from "../canonical/schema.js";
+import type { CanonicalClient } from "@/canonical/schema.js";
 
 export interface Adapter {
   normalise?(raw: unknown): CanonicalClient;

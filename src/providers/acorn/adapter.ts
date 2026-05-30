@@ -4,9 +4,10 @@ import type {
   CanonicalContactDetail,
   LegalSex,
   MaritalStatus,
-} from "../../canonical/schema.js";
-import { countryNameToAlpha2 } from "../../utils/countries.js";
-import { toNullableString, normaliseNiNumber, composeFullName } from "../../utils/strings.js";
+} from "@/canonical/schema.js";
+import { countryNameToAlpha2 } from "@/utils/countries.js";
+import { toNullableString, normaliseNiNumber, composeFullName } from "@/utils/strings.js";
+
 import { AcornRawSchema } from "./schema.js";
 
 const GENDER_MAP: Record<string, LegalSex> = {

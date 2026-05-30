@@ -7,7 +7,10 @@
     "skipLibCheck": true,
     "types": ["node"],
     "outDir": "./dist",
-    "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "exclude": ["node_modules"]
 }

@@ -1,6 +1,6 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 
-import { listProviders } from "../providers/registry.js";
+import { listProviders } from "@/providers/registry.js";
 
 const app = new OpenAPIHono();
 

@@ -1,6 +1,7 @@
-import type { CanonicalClient, CanonicalContactDetail } from "../../canonical/schema.js";
-import { alpha2ToCountryName } from "../../utils/countries.js";
-import { isoToDDMMYYYY } from "../../utils/dates.js";
+import type { CanonicalClient, CanonicalContactDetail } from "@/canonical/schema.js";
+import { alpha2ToCountryName } from "@/utils/countries.js";
+import { isoToDDMMYYYY } from "@/utils/dates.js";
+
 import type { CosperRequest } from "./schema.js";
 
 // 0=male, 1=female, 2=other/unspecified/null
