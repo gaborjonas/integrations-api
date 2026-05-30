@@ -162,5 +162,4 @@ We map null to `2` (the same bucket as `other`/`unspecified`). Asserting male or
 
 - **Phone number normalisation** — parse all numbers to E.164 using `libphonenumber-js`, so Acorn's `+44 7700 900123` and Beacon's `07700900123` agree in the canonical model.
 - **Nationality normalisation** — map demonyms ("British", "American") to ISO codes; flag anything unrecognised rather than silently storing free text.
-- **HTTP route tests** — test the Hono routes end-to-end with `app.request()` to cover 404/400/500 error paths.
 - **Additional resources** — the same adapter/registry pattern works for `Address` or `ContactDetail` as first-class entities if providers expose them separately.
