@@ -180,7 +180,8 @@ describe("Beacon adapter — normalise", () => {
     expect(() => normalise({ notValid: true })).toThrow();
   });
 
-  it("rejects a non-UUID recordId with a ZodError", () => {
-    expect(() => normalise({ ...SAMPLE, recordId: "not-a-uuid" })).toThrow();
+  it("rejects a missing recordId with a ZodError", () => {
+    const { recordId: _, ...withoutRecordId } = SAMPLE;
+    expect(() => normalise(withoutRecordId)).toThrow();
   });
 });

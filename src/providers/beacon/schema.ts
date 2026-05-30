@@ -6,7 +6,7 @@ const AttributeSchema = z.object({
 });
 
 export const BeaconRawSchema = z.object({
-  recordId: z.uuid(),
+  recordId: z.string(),
   attributes: z.array(AttributeSchema).optional().default([]),
   formattedValues: z.array(AttributeSchema).optional().default([]),
   addresses: z
