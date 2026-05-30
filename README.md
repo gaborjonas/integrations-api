@@ -1,4 +1,4 @@
-# ZeroKey Integrations API
+# Integrations API
 
 A small integration layer that ingests client data from multiple providers, normalises it into a single canonical model, and re-shapes it for outbound systems.
 
@@ -6,9 +6,11 @@ A small integration layer that ingests client data from multiple providers, norm
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm test         # run all tests once
+npm run dev        # http://localhost:3000
+npm run check      # lint, format, typecheck, and test in parallel
+npm test           # run all tests once
 npm run test:watch
+npm run build      # compile to dist/
 ```
 
 ## API
@@ -124,8 +126,8 @@ Both inbound adapters produce a `CanonicalClient` (defined and validated as a Zo
 
 1. Create `src/providers/<slug>/schema.ts` — Zod schema for the raw payload.
 2. Create `src/providers/<slug>/adapter.ts` — implement `normalise(raw)` and/or `buildRequest(canonical)`.
-3. Create `src/providers/<slug>/app.ts` — call `registerProvider(...)`.
-4. Add one import line to `src/providers/app.ts`.
+3. Create `src/providers/<slug>/index.ts` — call `registerProvider(...)`.
+4. Add one import line to `src/providers/index.ts`.
 
 No existing files change. Routes derive capabilities from the registry at runtime.
 
