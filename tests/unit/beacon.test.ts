@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { normalise } from "../src/providers/beacon/adapter.js";
+import { normalise } from "../../src/providers/beacon/adapter.js";
 
 const SAMPLE = {
   recordId: "c0ffee7a-1e4b-4c9d-8e00-000000000001",
