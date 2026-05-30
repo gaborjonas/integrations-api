@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+
 import { normalise as normaliseAcorn } from "../src/providers/acorn/adapter.js";
 import { normalise as normaliseBeacon } from "../src/providers/beacon/adapter.js";
 

@@ -5,10 +5,10 @@ import type {
   LegalSex,
   MaritalStatus,
 } from "../../canonical/schema.js";
-import { BeaconRawSchema } from "./schema.js";
 import { alpha3ToAlpha2 } from "../../utils/countries.js";
-import { toNullableString, normaliseNiNumber, composeFullName } from "../../utils/strings.js";
 import { ddmmyyyyToISO } from "../../utils/dates.js";
+import { toNullableString, normaliseNiNumber, composeFullName } from "../../utils/strings.js";
+import { BeaconRawSchema } from "./schema.js";
 
 const GENDER_MAP: Record<string, LegalSex | null> = {
   male: "male",

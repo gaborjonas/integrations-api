@@ -1,7 +1,8 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { ZodError } from "zod";
-import { getProvider } from "../providers/registry.js";
+
 import { CanonicalClientSchema } from "../canonical/schema.js";
+import { getProvider } from "../providers/registry.js";
 
 const app = new OpenAPIHono();
 

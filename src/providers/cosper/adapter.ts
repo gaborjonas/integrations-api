@@ -1,7 +1,7 @@
 import type { CanonicalClient, CanonicalContactDetail } from "../../canonical/schema.js";
-import type { CosperRequest } from "./schema.js";
 import { alpha2ToCountryName } from "../../utils/countries.js";
 import { isoToDDMMYYYY } from "../../utils/dates.js";
+import type { CosperRequest } from "./schema.js";
 
 // 0=male, 1=female, 2=other/unspecified/null
 // null maps to 2 — safest fallback that avoids asserting an incorrect sex
@@ -33,9 +33,13 @@ function primaryContact(
 ): string | null {
   for (const type of types) {
     const primary = contacts.find((c) => c.type === type && c.primary);
-    if (primary) return primary.value;
+    if (primary) {
+      return primary.value;
+    }
     const any = contacts.find((c) => c.type === type);
-    if (any) return any.value;
+    if (any) {
+      return any.value;
+    }
   }
   return null;
 }

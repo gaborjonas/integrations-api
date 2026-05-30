@@ -1,11 +1,15 @@
 export function toNullableString(value: string | null | undefined): string | null {
-  if (value == null || value.trim() === "") return null;
+  if (value == null || value.trim() === "") {
+    return null;
+  }
   return value;
 }
 
 export function normaliseNiNumber(value: string | null | undefined): string | null {
   const s = toNullableString(value);
-  if (!s) return null;
+  if (!s) {
+    return null;
+  }
   return s.replace(/\s/g, "").toUpperCase();
 }
 

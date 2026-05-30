@@ -4,9 +4,8 @@ import { OpenAPIHono } from "@hono/zod-openapi";
 
 // Register all providers before mounting routes
 import "./providers/index.js";
-
-import providersRoute from "./routes/providers.js";
 import clientsRoute from "./routes/clients.js";
+import providersRoute from "./routes/providers.js";
 
 const app = new OpenAPIHono();
 

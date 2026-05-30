@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+
 import { normalise } from "../src/providers/acorn/adapter.js";
 
 const SAMPLE = {

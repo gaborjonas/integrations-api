@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { buildRequest } from "../src/providers/cosper/adapter.js";
+
 import type { CanonicalClient } from "../src/canonical/schema.js";
+import { buildRequest } from "../src/providers/cosper/adapter.js";
 
 const CANONICAL: CanonicalClient = {
   id: "90210",
