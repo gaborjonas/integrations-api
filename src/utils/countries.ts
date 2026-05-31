@@ -311,21 +311,9 @@ const ALPHA2_TO_NAME: Record<string, string> = {
   PE: "Peru",
 };
 
-// Country name (lowercased) → alpha-2 (derived from ALPHA2_TO_NAME, plus common demonyms)
-const NAME_TO_ALPHA2: Record<string, string> = {
-  ...Object.fromEntries(
-    Object.entries(ALPHA2_TO_NAME).map(([code, name]) => [name.toLowerCase(), code]),
-  ),
-  // Common demonyms / alternate names
-  "great britain": "GB",
-  england: "GB",
-  scotland: "GB",
-  wales: "GB",
-  "united states of america": "US",
-  "the netherlands": "NL",
-  "czech republic": "CZ",
-  czechia: "CZ",
-};
+const NAME_TO_ALPHA2: Record<string, string> = Object.fromEntries(
+  Object.entries(ALPHA2_TO_NAME).map(([code, name]) => [name.toLowerCase(), code]),
+);
 
 export function alpha3ToAlpha2(code: string): string | null {
   return ALPHA3_TO_ALPHA2[code.toUpperCase()] ?? null;

@@ -51,18 +51,18 @@ export function normalise(raw: unknown): CanonicalClient {
     ? (MARITAL_STATUS_MAP[maritalKey] ?? "unknown")
     : "unknown";
 
-  const canonicalAddresses: CanonicalAddress[] = addresses.map((addr) => {
-    const buildingName = toNullableString(addr.buildingName);
-    const street = toNullableString(addr.street);
+  const canonicalAddresses: CanonicalAddress[] = addresses.map((address) => {
+    const buildingName = toNullableString(address.buildingName);
+    const street = toNullableString(address.street);
     return {
-      primary: addr.isPrimary ?? false,
+      primary: address.isPrimary ?? false,
       line1: buildingName ?? street,
       line2: buildingName ? street : null,
-      town_city: toNullableString(addr.town),
-      county: toNullableString(addr.region),
-      postcode: toNullableString(addr.postcode),
-      country: addr.countryName ? countryNameToAlpha2(addr.countryName) : null,
-      move_in_date: toNullableString(addr.movedIn),
+      town_city: toNullableString(address.town),
+      county: toNullableString(address.region),
+      postcode: toNullableString(address.postcode),
+      country: address.countryName ? countryNameToAlpha2(address.countryName) : null,
+      move_in_date: toNullableString(address.movedIn),
     };
   });
 
@@ -72,7 +72,6 @@ export function normalise(raw: unknown): CanonicalClient {
     primary: cp.preferred,
   }));
 
-  // Prefer isoCode over name for a normalised representation
   const nationality =
     toNullableString(person.nationalityCountry?.isoCode) ??
     toNullableString(person.nationalityCountry?.name);
