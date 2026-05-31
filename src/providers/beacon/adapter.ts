@@ -51,9 +51,7 @@ export function normalise(raw: unknown): CanonicalClient {
 
   const genderKey = getAttr(formattedValues, "gendercode")?.toLowerCase();
   const legalSex: LegalSex | null =
-    genderKey !== undefined && genderKey !== null && genderKey in GENDER_MAP
-      ? GENDER_MAP[genderKey]
-      : null;
+    genderKey !== undefined && genderKey in GENDER_MAP ? GENDER_MAP[genderKey] : null;
 
   const maritalKey = getAttr(formattedValues, "familystatuscode")?.toLowerCase();
   const maritalStatus: MaritalStatus = maritalKey

@@ -140,6 +140,12 @@ describe("Acorn adapter — normalise", () => {
     expect(result.ni_number).toBe("QQ123456C");
   });
 
+  it("defaults address primary to false when isPrimary is absent", () => {
+    const { isPrimary: _, ...addressWithoutPrimary } = SAMPLE.addresses[0];
+    const result = normalise({ ...SAMPLE, addresses: [addressWithoutPrimary] });
+    expect(result.addresses[0].primary).toBe(false);
+  });
+
   it("handles address with no building name: street becomes line1, line2 is null", () => {
     const result = normalise({
       ...SAMPLE,

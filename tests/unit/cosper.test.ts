@@ -118,6 +118,18 @@ describe("Cosper adapter — buildRequest", () => {
     expect(result.Telephone).toBe("01234567890");
   });
 
+  it("type-checks fallback contact — ignores non-matching types when no primary", () => {
+    const result = buildRequest({
+      ...CANONICAL,
+      contact_details: [
+        { type: "email", value: "x@example.com", primary: false },
+        { type: "telephone", value: "01234567890", primary: false },
+      ],
+    });
+    expect(result.Telephone).toBe("01234567890");
+    expect(result.Email).toBe("x@example.com");
+  });
+
   it("uses null for Email and Telephone when none available", () => {
     const result = buildRequest({ ...CANONICAL, contact_details: [] });
     expect(result.Email).toBeNull();

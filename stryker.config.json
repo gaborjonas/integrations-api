@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "mutate": ["src/providers/cosper/*.ts"],
+  "coverageAnalysis": "perTest",
+  "reporters": ["progress", "clear-text"],
+  "checkers": ["typescript"],
+  "tsconfigFile": "tsconfig.json",
+  "ignoreStatic": true,
+  "typescriptChecker": {
+    "prioritizePerformanceOverAccuracy": true
+  }
+}

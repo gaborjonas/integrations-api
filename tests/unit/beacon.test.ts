@@ -162,6 +162,25 @@ describe("Beacon adapter — normalise", () => {
     expect(result.contact_details[0].type).toBe("other");
   });
 
+  it("maps middle names from the middlename attribute", () => {
+    const result = normalise({
+      ...SAMPLE,
+      attributes: [
+        ...SAMPLE.attributes.filter((a) => a.key !== "middlename"),
+        { key: "middlename", value: "Anjali" },
+      ],
+    });
+    expect(result.middle_names).toBe("Anjali");
+  });
+
+  it("maps a non-primary address to primary: false", () => {
+    const result = normalise({
+      ...SAMPLE,
+      addresses: [{ ...SAMPLE.addresses[0], primary: "false" }],
+    });
+    expect(result.addresses[0].primary).toBe(false);
+  });
+
   it("handles missing optional attributes", () => {
     const result = normalise({
       ...SAMPLE,
